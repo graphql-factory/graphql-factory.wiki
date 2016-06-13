@@ -142,3 +142,11 @@ let definition = {
 
 let lib = factory.make(definition)
 ```
+The code is similar, but you will notice a few things about the `graphql-factory` code
+* Everything is defined in a single JavaScript object
+* There are no new GraphQL objects being explicitly created
+* One type definition is used to create 2 type objects
+* Fields that share the same properties are reusable
+* Types are referenced by their names
+* The making a `GraphQLList` of a specific type requires that the name of the object be the only item in an array
+* `GraphQLNonNull` is identified by adding a `nullable: false` to the type config field
