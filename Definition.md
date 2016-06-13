@@ -1,1 +1,1 @@
-# #Definition
+`graphql-factory` relies on a `FactoryDefinition` in order to construct types and schemas. The definition closely follows the documented specification with a few additional fields
