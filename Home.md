@@ -4,6 +4,6 @@
 
 ## Documentation
 
-* [Introduction](/Introduction)
-* Examples
+* [Introduction](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
+* [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * API Reference
