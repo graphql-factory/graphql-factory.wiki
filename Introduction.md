@@ -1,6 +1,8 @@
-You may be asking *"Why should I use `graphql-factory` in my project? The `graphql-js` library itself is not difficult to use"*. Though this is true, I found myself writing a lot of redundant code for similar models in one of my projects and decided that it would be great if I could define all of my types and schemas in JSON without having to worry about instantiating new GraphQL objects in the process.
+You may be asking *"Why should I use `graphql-factory` in my project? The `graphql-js` library itself is not difficult to use"*. 
 
-The goal of this project became
+Though this is true, I found myself writing a lot of redundant code for similar models in one of my projects and decided that it would be great if I could define all of my types and schemas in JSON without having to worry about instantiating new GraphQL objects in the process.
+
+**The goal of this project became**
 
 * Leverage the same definition structure as the `graphql-js` library without the need for directly creating new objects with the addition of a few control/configuration fields
 * Provide a simple and understandable syntax for defining `GraphQLList` and `GrapQLNonNull` types
