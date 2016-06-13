@@ -6,4 +6,4 @@
 
 * [Introduction](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
-* API Reference
+* [API Reference](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference)
