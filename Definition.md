@@ -75,3 +75,20 @@ type FactoryTypeDefinition = {
   ...
 }
 ```
+
+---
+
+**FactoryTypeEnum**
+
+Shortened identifiers for core GraphQL types
+
+```
+type FactoryTypeEnum = {
+  Object: "Object",       // GraphQLObjectType
+  Enum: "Enum",           // GraphQLEnumType
+  Input: "Input",         // GraphQLInputObjectType
+  Scalar: "Scalar",       // GraphQLScalarType
+  Interface: "Interface", // GraphQLInterfaceType
+  Union: "Union"          // GraphQLUnionType
+}
+```
