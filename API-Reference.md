@@ -1,6 +1,6 @@
 # #API Reference
 
-* `factory.make` ( `definition` )
+* [`factory.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
 
 #### `factory.make` ( `definition` )
 Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functios
