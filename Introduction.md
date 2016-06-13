@@ -109,7 +109,37 @@ let definition = {
       type: [ 'Object', 'Input' ],
       extendFields: 'Entity'
     }
+  },
+  schemas: {
+    UserSchema: {
+      query: {
+        fields: {
+          users: {
+            type: ['User'],
+            resolve: function () {
+              // get all users
+            }
+          }
+        }
+      },
+      mutation: {
+        fields: {
+          create: {
+            type: 'User',
+            args: {
+              name: { type: 'String', nullable: false },
+              email: { type: 'String' },
+              groups: { type: ['String'] }
+            },
+            resolve: function () {
+              // create a user
+            }
+          }
+        }
+      }
+    }
   }
 }
 
+let lib = factory.make(definition)
 ```
