@@ -7,12 +7,14 @@
 An object containing all of the definition information that is passed to make for compilation
 ```
 type FactoryDefinitionObject = {
-  globals?: ?FactoryGlobalMap
-  fields?: ?FactoryFieldBundleMap
-  types: FactoryTypeDefinitionMap
+  globals?: ?FactoryGlobalMap,
+  fields?: ?FactoryFieldBundleMap,
+  types: FactoryTypeDefinitionMap,
   schemas?: FactorySchemaDefinitionMap
 }
 ```
+
+---
 
 **FactoryGlobalMap**
 
@@ -24,6 +26,8 @@ type FactoryGlobalMap = {
 }
 ```
 
+---
+
 **FactoryFieldBundleMap**
 
 Bundle maps are used to re-use one or more fields in a `GraphQLObjectType` or `GraphQLInputObjectType` using the `extendFields` control property
@@ -34,10 +38,40 @@ type FactoryFieldBundleMap = {
 }
 
 type FactoryFieldBundle = {
-  [fieldName: string]: FactoryField
+  [fieldName: string]: FactoryFieldConfig
 }
 ```
 
-**FactoryField**
+---
 
-An extended `GraphQL` field type definition
+**FactoryFieldConfig**
+
+An augmented `GraphQL` field config type definition
+
+```
+type FactoryFieldConfig = {
+  type: FactoryTypeDefinitionMap,
+  args?: FactoryFieldConfigArgumentMap,
+  resolve?: GraphQLFieldResolveFn,
+  deprecationReason?: string,
+  description?: ?string,
+}
+```
+
+---
+
+**FactoryTypeDefinitionMap**
+
+Determines types and options for a field. Allows multi-type functionality
+
+```
+type FactoryTypeDefinitionMap = {
+  [typeName: string]: FactoryTypeDefinition
+}
+
+type FactoryTypeDefinition = {
+  type?: FactoryTypeEnum | FactoryMultiTypeConfig,
+  extendFields?: FactoryExtendFieldsConfig
+  ...
+}
+```
