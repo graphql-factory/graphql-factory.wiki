@@ -4,6 +4,6 @@
 
 ## Documentation
 
-* Introduction
+* [Introduction](/Introduction)
 * Examples
 * API Reference
