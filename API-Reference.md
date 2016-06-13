@@ -1,5 +1,3 @@
-# #API Reference
-
 * [`factory.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
 
 ---
