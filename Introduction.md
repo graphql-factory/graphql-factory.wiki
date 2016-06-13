@@ -53,6 +53,36 @@ const UserInput = new GraphQLInputObjectType({
   }
 })
 
+const UserSchema = new GraphQLSchema({
+  query: new GraphQLObjectType({
+    name: 'UserQuery',
+    fields: {
+      users: {
+        type: new GraphQLList(User),
+        resolve: function () {
+          // get all users
+        }
+      }
+    }
+  }),
+  mutation: new GraphQLObjectType({
+    name: 'UserMutation',
+    fields: {
+      create: {
+        type: User,
+        args: {
+          name: { type: new GraphQLNonNull(GraphQLString) },
+          email: { type: GraphQLString },
+          groups: { type: new GraphQLList(GraphQLString) }
+        },
+        resolve: function () {
+          // create a user
+        }
+      }
+    }
+  })
+})
+
 ```
 Becomes
 ```
@@ -65,16 +95,19 @@ let definition = {
   fields: {
     Entity: {
       id: { type: 'String', nullable: false, omitFrom: ['Input'] },
-      name: { type: 'String', nullable: false }
+      name: { type: 'String', nullable: false },
+      email: 'String'
     }
   },
   types: {
     User: {
       type: [ 'Object', 'Input' ],
       extendFields: 'Entity',
-      fields: {
-        
-      }
+      fields: { groups: ['UserGroup'] }
+    },
+    UserGroup: {
+      type: [ 'Object', 'Input' ],
+      extendFields: 'Entity'
     }
   }
 }
