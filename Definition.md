@@ -298,7 +298,12 @@ type FactoryConditionalTypeConfigMap = {
   [typeName: FactoryTypeName]: FactorySimpleTypeConfig |
                                FactoryFieldTypeConfig;
 }
+```
+---
+##### FactoryFieldTypeConfig
 
+Field configuration that allows you to specify list, non-null, and multi-type options
+```
 type FactoryFieldTypeConfig = {
   type: FactorySimpleTypeConfig;
   primary?: Boolean;
