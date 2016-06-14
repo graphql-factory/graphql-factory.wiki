@@ -46,7 +46,7 @@ fields: {
   }
 }
 ```
-Then two types are defined. The `User` type extends both bundles by setting the `extendFields` property to an array of bundle names. Note that there is no `fields` property in the `User` definition because all of its fields are included in the two bundles
+Then two types are defined. The `User` type extends both bundles by setting the `extendFields` property to an array of bundle names. Note that there is no `fields` property in the `User` definition because all of its fields are included in the two bundles. Behind the scenes, the Bundles are being merged into the type definition in the order they are defined so if two bundles share the same field name, the last bundle in the `extendFields` value will overwrite any previous
 
 ```
 User: {
@@ -62,3 +62,64 @@ Group: {
   }
 }
 ```
+
+### Extended Field Override Example
+
+Because two types share the same field names does not always mean they share the same type or type options. Because of this you can optionally specify a property override object to a field in the `extendFields` property of a type definition.
+
+Building off of the Basic Example; if it is desired to use the same function for creating both `User` and `Group` types, a bundle for the create field can be defined and the type definitions can override the type property of the field config so that `User` returns a `User` object and `Group` returns a `Group` object after creation
+```
+let definition = {
+  fields: {
+    Entity: {
+      id: { type: 'String', nullable: false },
+      name: 'String'
+    },
+    Email: {
+      email: { type: 'String', nullable: false }
+      secondaryEmail: 'String'
+    },
+    EntityMutation: {
+      create: {
+        type: 'String',
+        resolve: createEntity
+      }
+    }
+  },
+  types: {
+    User: {
+      extendFields: ['Entity', 'Email']
+    },
+    Group: {
+      extendFields: 'Entity',
+      fields: {
+        users: ['User']
+      }
+    },
+    UserMutation: {
+      extendFields: {
+        EntityMutation: {
+          create: {
+            type: 'User'
+          }
+        }
+      }
+    },
+    GroupMutation: {
+      extendFields: {
+        EntityMutation: {
+          create: {
+            type: 'User'
+          }
+        }
+      }
+    }
+  },
+  schemas: {
+    ...
+  }
+}
+```
+
+### Breakdown
+
