@@ -1,6 +1,8 @@
 * [`factory`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factory)
   * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#make--definition-)
   * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#registertypes--typemap-)
+  * [`.utils`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryutils)
+    * [`.getTypeConfig` ( `info`, [`path`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#gettypeconfig--info-path-)
 
 ---
 ### @factory
@@ -35,3 +37,12 @@ Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-fac
 
 **Returns:**
 <br>[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) - the `FieldConfig` object itself or the object at the specified path
+
+#### `.getReturnTypeName` ( `info` )
+Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) to get the `TypeName` for the current query/mutation
+
+**Parameters:**
+* `info` {[`GraphQLResolveInfo`](http://graphql.org/docs/api-reference-type-system/#graphqlobjecttype)} - Resolve info
+
+**Returns:**
+<br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - The name of the type
