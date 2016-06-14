@@ -3,8 +3,8 @@ Some objects may be very similar in definition but different in type. If only a 
 * [Create](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#create)
 * [Name](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#name)
 * [Exclude Fields](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#excluding-fields)
-* [Conditional Field Types]()
-* [Example]()
+* [Conditional Field Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#conditional-field-types)
+* [Example](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#example)
 
 ##### Create
 To create a multi-type definition you need to provide more than one type in a type definition's [`FactoryMixedTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig).
