@@ -5,15 +5,17 @@
 ## Documentation
 
 * [Introduction](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
-* Tutorial
+* Tutorials
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
 * Definition Features
   * Globals
   * Extendable Fields
   * External Type Imports
+  * Resolve Function Store
   * Field Resolve Function
   * Multi-Types
   * Field Type Configuration
+  * Utils Library
 * [API Reference](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference)
 * [Roadmap](https://github.com/bhoriuchi/graphql-factory/wiki/Roadmap)
