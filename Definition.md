@@ -88,7 +88,7 @@ type FactoryConditionalFieldConfigMap = {
 ---
 ##### FactoryFieldResolveFn
 
-The `FactoryFieldResolveFn` is a `GraphQLFieldResolveFn` that has had the `FactoryLibDefinition` object bound to the `this` parameter. This allows you to access the compiled `FactoryLibDefinition` properties inside the resolve which is useful for building resolve functions that handle multiple types/use-cases
+The `FactoryFieldResolveFn` is a `GraphQLFieldResolveFn` that has had the `FactoryLibDefinitions` object bound to the `this` parameter. This allows you to access the compiled `FactoryLibDefinitions` properties inside the resolve which is useful for building resolve functions that handle multiple types/use-cases
 ```
 type FactoryFieldResolveFn = (
   source?: any,
