@@ -109,7 +109,7 @@ let definition = {
       extendFields: {
         EntityMutation: {
           create: {
-            type: 'User'
+            type: 'Group'
           }
         }
       }
@@ -123,3 +123,36 @@ let definition = {
 
 ### Breakdown
 
+First a bundle is defined for `EntityMutation` which contains a create field definition that uses the generic `createEntity` function to create a record in the database. Note that a type is defined but does not need to be as long as all types extending the bundle provide an override for the type property
+
+```
+EntityMutation: {
+  create: {
+    type: 'String',
+    resolve: createEntity
+  }
+}
+```
+
+Then define two mutation objects that extend the `EntityMutation` bundle and override the type with their type
+
+```
+UserMutation: {
+  extendFields: {
+    EntityMutation: {
+      create: {
+        type: 'User'
+      }
+    }
+  }
+},
+GroupMutation: {
+  extendFields: {
+    EntityMutation: {
+      create: {
+        type: 'Group'
+      }
+    }
+  }
+}
+```
