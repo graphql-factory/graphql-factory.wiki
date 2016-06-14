@@ -1,14 +1,26 @@
 * [`factory.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
 
 ---
-### `Factory`
-#### &nbsp;&nbsp;`Factory.make` ( `definition` )
-&nbsp;&nbsp;&nbsp;&nbsp;Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functions
+### Factory
+#### `Factory.make` ( `definition` )
+Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functions
 
-&nbsp;&nbsp;&nbsp;&nbsp;**Parameters:**
-<br>&nbsp;&nbsp;&nbsp;&nbsp;`definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)}
-<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An object containing the `globals`, `fields`, `types`, and `schemas`
+**Parameters:**
+<br>`definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)}
+<br>An object containing the `globals`, `fields`, `types`, and `schemas`
 
-&nbsp;&nbsp;&nbsp;&nbsp;**Returns:**
-<br>&nbsp;&nbsp;&nbsp;&nbsp;[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib)
-<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An object containing GraphQL objects and schema query helper functions
+**Returns:**
+<br>[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib)
+<br>An object containing GraphQL objects and schema query helper functions
+
+#### `Factory.registerTypes` ( `typeMap` )
+Imports/registers types from external libraries for use in the factory definition. The typeName provided will be used as the [`TypeName`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) value for the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap)
+
+**Parameters:**
+<br>`typeMap` {[`ExternalTypeMap`]()}
+<br>A mapping of `TypeName` to to `GraphQLObjectType`
+```
+type ExternalTypeMap = {
+  [typeName: string]: GraphQLObjectType
+}
+```
