@@ -10,7 +10,7 @@
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
 * [Definition Features](https://github.com/bhoriuchi/graphql-factory/wiki/Definition-Features)
   * [Globals](https://github.com/bhoriuchi/graphql-factory/wiki/Globals)
-  * Extendable Fields
+  * [Extendable Fields](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields)
   * External Type Imports
   * Resolve Function Store
   * Field Resolve Function
