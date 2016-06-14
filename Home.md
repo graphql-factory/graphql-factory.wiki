@@ -8,7 +8,7 @@
 * Tutorials
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
-* Definition Features
+* [Definition Features](https://github.com/bhoriuchi/graphql-factory/wiki/Definition-Features)
   * Globals
   * Extendable Fields
   * External Type Imports
