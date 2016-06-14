@@ -1,4 +1,6 @@
-In `graphql-js` you are required to create new objects for `GraphQLList` and `GraphQLNonNull` types. Since `graphql-factory` has no new object creation in the definition, field types are defined with a [`FactoryFieldTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldtypeconfig)
+In `graphql-js` you are required to create new objects for `GraphQLList` and `GraphQLNonNull` types. Since `graphql-factory` has no new object creation in the definition, field types are defined with a [`FactoryFieldTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldtypeconfig). 
+
+**Note:** The type string can be any shortened, defined, or registered type name.
 
 ### Example
 
@@ -27,4 +29,7 @@ let definition = {
 * **value3** - Equivalent to example field `value1`
 * **value4** - Equivalent to example field `value2`
 * **value5** - Sets the type to non-null and is equivalent to `new GraphQLNonNull(GraphQLString)`
-* **value6** - Equivalent to example field `value4`
+* **value6** - Equivalent to example field `value5`
+* **value7** - Sets the type to a non-null list and is equivalent to `new GraphQLNonNull(new GraphQLList(GraphQLString))`
+* **value8** - Omits the field from a Multi-Type definition for `Input`
+* **value9** - Omits the field from a Multi-Type definition for types `Object` and `Input`
