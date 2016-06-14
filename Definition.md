@@ -318,10 +318,10 @@ type FactorySchemaDefinitionMap = {
 
 type FactorySchemaDefinition = {
   query: TypeName |
-    FactoryTypeConfig |
+    FactoryFieldTypeConfig |
     FactoryGQLObjectType;
   mutation?: TypeName |
-    FactoryTypeConfig |
+    FactoryFieldTypeConfig |
     FactoryGQLObjectType;
 }
 ```
