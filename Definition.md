@@ -284,7 +284,7 @@ type FactoryArgumentConfig = {
 
 ```
 type FactoryMixedTypeConfig = FactorySimpleTypeConfig |
-                                   FactoryTypeConfig |
+                                   FactoryFieldTypeConfig |
                                    FactoryConditionalTypeConfigMap;
 
 type TypeName = string;
@@ -296,10 +296,10 @@ type FactorySimpleTypeConfig = TypeName |
 
 type FactoryConditionalTypeConfigMap = {
   [typeName: FactoryTypeName]: FactorySimpleTypeConfig |
-                               FactoryTypeConfig;
+                               FactoryFieldTypeConfig;
 }
 
-type FactoryTypeConfig = {
+type FactoryFieldTypeConfig = {
   type: FactorySimpleTypeConfig;
   primary?: Boolean;
   nullable?: Boolean;
