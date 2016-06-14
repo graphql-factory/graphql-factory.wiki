@@ -1,8 +1,10 @@
-* [`factory.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
+* [`factory`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factory)
+  * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
+  * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryregistertypes--typemap-)
 
 ---
 ### @factory
-#### `factory.make` ( `definition` )
+#### `.make` ( `definition` )
 Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functions
 
 **Parameters:**
@@ -11,7 +13,7 @@ Creates types and schemas from a JSON definition and returns a library with type
 **Returns:**
 <br>[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
 
-#### `factory.registerTypes` ( `typeMap` )
+#### `.registerTypes` ( `typeMap` )
 Imports/registers types from external libraries for use in the factory definition. The typeName provided will be used as the [`TypeName`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) value for the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap)
 
 **Parameters:**
