@@ -139,10 +139,7 @@ type FactoryFieldConfigOverrideMap = {
 Modified `GraphQLScalarType`
 ```
 type FactoryGQLScalarType = {
-  type?: FactoryTypeEnum | 
-    FactoryMultiTypeMap | 
-    Array<FactoryMixedMultiType>;
-  extendFields?: FactoryExtendFieldsConfig;
+  type: "Scalar";
   name?: string;
   description?: ?string;
   serialize: (value: mixed) => ?InternalType;
@@ -156,15 +153,72 @@ type FactoryGQLScalarType = {
 Modified `GraphQLObjectType`
 ```
 type FactoryGQLObjectType = {
-  type?: FactoryTypeEnum | 
-    FactoryMultiTypeMap | 
-    Array<FactoryMixedMultiType>;
+  type?: "Object";
   extendFields?: FactoryExtendFieldsConfig;
   name?: string;
   interfaces?: FactoryInterfaceConfig;
   fields: FactoryFieldConfigMap;
   isTypeOf?: (value: any, info?: GraphQLResolveInfo) => boolean;
   description?: ?string
+}
+```
+---
+##### FactoryGQLInterfaceType
+
+Modified `GraphQLInterfaceType`
+```
+type FactoryGQLInterfaceType = {
+  type: "Interface";
+  extendFields?: FactoryExtendFieldsConfig;
+  name?: string
+  fields: FactoryFieldConfigMap;
+  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType,
+  description?: ?string
+}
+```
+---
+##### FactoryGQLUnionType
+
+Modified `GraphQLUnionType`
+```
+type FactoryGQLUnionType = {
+  type: "Union";
+  name?: string,
+  types: Array<TypeName>,
+  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType,
+  description?: ?string
+}
+```
+---
+##### FactoryGQLEnumType
+
+Modified `GraphQLEnumType`
+```
+type FactoryGQLEnumType = {
+  type: "Enum";
+  name?: string;
+  values: FactoryEnumValuesMap;
+  description?: ?string;
+}
+
+type FactoryEnumValuesMap = FactoryEnumValueConfigMap |
+  GraphQLEnumValueConfigMap;
+
+type FactoryEnumValueConfigMap = {
+  [enumName: string]: any
+}
+```
+---
+##### FactoryGQLInputObjectType
+
+Modified `GraphQLInputObjectType`
+```
+type FactoryGQLInputObjectType = {
+  type: "Input";
+  extendFields?: FactoryExtendFieldsConfig;
+  name?: string
+  fields: FactoryFieldConfigMap;
+  description?: ?string;
 }
 ```
 ---
