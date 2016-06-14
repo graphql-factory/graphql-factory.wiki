@@ -5,7 +5,7 @@
 ## Documentation
 
 * [Introduction](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
-* Tutorials
+* [Tutorials](https://github.com/bhoriuchi/graphql-factory/wiki/Tutorials)
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
 * [Definition Features](https://github.com/bhoriuchi/graphql-factory/wiki/Definition-Features)
