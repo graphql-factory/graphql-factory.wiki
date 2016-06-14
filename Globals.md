@@ -6,7 +6,7 @@ Within a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/
 
 ##### Example
 
-Create a definition, and add data to globals
+Create a definition, add data to globals, and reference the global data in the resolve
 
 ```
 let definition = {
@@ -39,5 +39,24 @@ let definition = {
       query: 'UserQuery'
     }
   }
+}
+```
+
+##### Breakdown
+
+The following defines a globals object for database
+```
+globals: {
+  database: {
+    server: 'db.domain.com'
+  }
+}
+```
+
+Then the globals database object is referenced by the `UsersQuery` field resolve
+```
+resolve() {
+  return dbLib.connect(this.globals.database.server)
+    .table('user').getAll()
 }
 ```
