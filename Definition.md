@@ -8,8 +8,10 @@ An object containing all of the definition information that is passed to make fo
 type FactoryDefinitionObject = {
   globals?: ?FactoryGlobalMap;
   fields?: ?FactoryFieldBundleMap;
+  externalTypes?: ?FactoryExternalTypeMap; 
   types: FactoryTypeDefinitionMap;
   schemas?: FactorySchemaDefinitionMap;
+  functions?: FactoryFunctionMap;
 }
 ```
 ---
@@ -34,6 +36,24 @@ type FactoryUtilsMap = {
 
 type FactorySchemaQueryFn = {
   query: string<GraphQLQuery>
+}
+```
+---
+##### FactoryExternalTypeMap
+
+Mapping of `GraphQLObjectType` objects
+```
+type FactoryExternalTypeMap = {
+  [typeName: string]: GraphQLObjectType
+}
+```
+---
+##### FactoryFunctionMap
+
+Mapping of `Function` objects
+```
+type FactoryFunctionMap = {
+  [functionName: string]: Function
 }
 ```
 ---
