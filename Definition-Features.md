@@ -3,6 +3,6 @@
 * External Type Imports
 * Resolve Function Store
 * Field Resolve Function
-* [Multi-Types]([Multi-Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types))
+* [Multi-Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types)
 * Field Type Configuration
 * Utils Library
