@@ -1,4 +1,4 @@
-* Globals
+* [Globals](https://github.com/bhoriuchi/graphql-factory/wiki/Globals)
 * Extendable Fields
 * External Type Imports
 * Resolve Function Store
