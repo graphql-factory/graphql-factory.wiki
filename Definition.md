@@ -114,7 +114,26 @@ type FactoryTypeDefinition = FactoryGQLScalarType |
   FactoryGQLEnumType;
 ```
 ---
+##### FactoryExtendedFieldsConfig
 
+Allows the re-use of `FactoryFieldBundleMap` objects
+```
+type FactoryExtendedFieldsConfig = string<BundleName> |
+  FactoryExtendedFieldsBundleMap
+
+type FactoryExtendedFieldsBundleMap = {
+  [bundleName: string]: FactoryFieldMergeMap
+}
+
+type FactoryFieldMergeMap = {
+  [fieldName: string]: FactoryFieldConfigOverrideMap
+}
+
+type FactoryFieldConfigOverrideMap = {
+  [propName: string]: any
+}
+```
+---
 ##### FactoryGQLScalarType
 
 Modified `GraphQLScalarType`
