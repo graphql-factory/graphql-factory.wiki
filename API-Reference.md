@@ -25,3 +25,13 @@ type ExternalTypeMap = {
 ```
 ---
 ### @factory.utils
+
+#### `.getTypeConfig` ( `info`, [`path`] )
+Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) to get the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap) for the current query/mutation
+
+**Parameters:**
+* `info` {[`GraphQLResolveInfo`](http://graphql.org/docs/api-reference-type-system/#graphqlobjecttype)} - Resolve info
+* [`path`] { `string | Array<string>` } - Path in the `FieldConfig` to get
+
+**Returns:**
+<br>`object` - the `FieldConfig` object itself or the object at the specified path
