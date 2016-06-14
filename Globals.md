@@ -2,7 +2,7 @@ The globals object is used to provide custom data to a [`FactoryFieldResolveFn`]
 
 Within a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) the globals data is accessed via `this.globals`.
 
-**Note:** In order to access globals, the [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) cannot be defined as an arrow function. That is because `graphql-factory` binds the [`FactoryLibDefinitions`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) pbject to the function and cannot do so with arrow functions because of [`lexical this`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#Lexical_this)
+**Note:** In order to access globals, the [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) cannot be defined as an arrow function. That is because `graphql-factory` binds the [`FactoryLibDefinitions`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) object to the function and cannot do so with arrow functions because of [`lexical this`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#Lexical_this)
 
 ##### Example
 
