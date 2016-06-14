@@ -50,7 +50,7 @@ An augmented `GraphQL` field config type definition
 ```
 type FactoryFieldConfig = {
   type: FactoryTypeDefinitionMap,
-  args?: FactoryFieldConfigArgumentMap,
+  args?: FactoryArgumentConfigMap,
   resolve?: GraphQLFieldResolveFn,
   deprecationReason?: string,
   description?: ?string,
@@ -106,5 +106,47 @@ type FactoryMultiTypeMap = {
 A mixed type
 ```
 type FactoryMixedMultiType = FactoryTypeEnum | FactoryMultiTypeMap
+```
+---
+
+**FactoryArgumentConfigMap**
+
+Argument map
+```
+type FactoryArgumentConfigMap = {
+  [argName: string]: FactoryArgumentConfig
+}
+
+type FactoryArgumentConfig = {
+  type: FactoryMixedTypeConfig,
+  defaultValue?: any,
+  description?: ?string,
+}
+```
+---
+
+**FactoryMixedTypeConfig**
+
+```
+type FactoryMixedTypeConfig = FactorySimpleTypeConfig |
+                                   FactoryTypeConfig |
+                                   ConditionalFactoryTypeConfigMap
+
+type FactorySimpleTypeConfig = string |
+                               Array<string> |
+                               GraphQLObject |
+                               Array<GraphQLObject>
+
+type ConditionalFactoryTypeConfigMap = {
+  [typeName: FactoryTypeName]: FactorySimpleTypeConfig |
+                               FactoryTypeConfig
+}
+
+type FactoryTypeConfig = {
+  type: FactorySimpleTypeConfig,
+  primary?: Boolean,
+  nullable?: Boolean,
+  omitFrom? : string | Array<string>
+}
 ```
 ---
