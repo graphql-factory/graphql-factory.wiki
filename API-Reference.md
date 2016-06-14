@@ -7,10 +7,10 @@ Creates types and schemas from a JSON definition and returns a library with type
 
 **Parameters:**
 
-&nbsp;&nbsp;`definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-&nbsp;&nbsp;&nbsp;&nbsp;factory/wiki/Definition#factorydefinitionobject)}
-An object containing the `globals`, `fields`, `types`, and `schemas`
+&nbsp;&nbsp;`definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)}
+<br>&nbsp;&nbsp;&nbsp;&nbsp;An object containing the `globals`, `fields`, `types`, and `schemas`
 
 **Returns:**
 
 &nbsp;&nbsp;[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib)
-&nbsp;&nbsp;&nbsp;&nbsp;An object containing GraphQL objects and schema query helper functions
+<br>&nbsp;&nbsp;&nbsp;&nbsp;An object containing GraphQL objects and schema query helper functions
