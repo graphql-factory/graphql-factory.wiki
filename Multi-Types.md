@@ -1,4 +1,4 @@
-Some objects may be very similar in definition but different in type. If only a few properties are different, it would be more efficient to be able to create a single definition that is able to produce more than one type. This is what using `Multi-Types` provides.
+Some objects may be very similar in definition but different in type. If only a few properties are different, it would be more efficient to be able to create a single definition that is able to produce more than one type. This is what using `Multi-Types` provides. In practice, `Object` and `Input` are the most efficient multi-types
 
 * [Create](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#create)
 * [Name](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#name)
