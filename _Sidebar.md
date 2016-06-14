@@ -1,3 +1,4 @@
+**GraphQL Factory**
 * [Introduction](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
 * [Tutorials](https://github.com/bhoriuchi/graphql-factory/wiki/Tutorials)
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
