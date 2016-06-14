@@ -1,6 +1,6 @@
 * [`factory`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factory)
-  * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factorymake--definition-)
-  * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryregistertypes--typemap-)
+  * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#make--definition-)
+  * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#registertypes--typemap-)
 
 ---
 ### @factory
