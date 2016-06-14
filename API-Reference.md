@@ -3,6 +3,7 @@
   * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#registertypes--typemap-)
   * [`.utils`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryutils)
     * [`.getTypeConfig` ( `info`, [`path`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#gettypeconfig--info-path-)
+    * [`.getReturnTypeName` ( `info` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getreturntypename--info-)
 
 ---
 ### @factory
