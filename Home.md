@@ -13,7 +13,7 @@
   * [Field Type Configuration](https://github.com/bhoriuchi/graphql-factory/wiki/Field-Type-Config)
   * [Extendable Fields](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields)
   * [External Type Imports](https://github.com/bhoriuchi/graphql-factory/wiki/External-Type-Imports)
-  * [Resolve Function Store](https://github.com/bhoriuchi/graphql-factory/wiki/Resolve-Function-Store)
+  * [Function Store](https://github.com/bhoriuchi/graphql-factory/wiki/Function-Store)
   * [Field Resolve Function](https://github.com/bhoriuchi/graphql-factory/wiki/Field-Resolve-Function)
   * [Multi-Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types)
 * [Utils Library](https://github.com/bhoriuchi/graphql-factory/wiki/Utils-Library)
