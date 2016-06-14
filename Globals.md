@@ -4,7 +4,7 @@ Within a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/
 
 **Note:** In order to access globals, the [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) cannot be defined as an arrow function. That is because `graphql-factory` binds the [`FactoryLibDefinitions`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) object to the function and cannot do so with arrow functions because of [`lexical this`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions#Lexical_this)
 
-##### Example
+### Example
 
 Create a definition, add data to globals, and reference the global data in the resolve
 
@@ -42,7 +42,7 @@ let definition = {
 }
 ```
 
-##### Breakdown
+### Breakdown
 
 The following defines a globals object for database
 ```
