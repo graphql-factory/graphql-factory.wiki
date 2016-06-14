@@ -127,3 +127,35 @@ let definition = {
   }
 }
 ```
+
+Creates
+
+```
+const User = new GraphQLObject({
+  name: 'User',
+  fields: {
+    id: { type: new GraphQLNonNull(GraphQLString) },
+    name: { type: new GraphQLNonNull(GraphQLString) },
+    email: {
+      type: GraphQLString,
+      resolve: function () {
+        // object resolve
+      }
+    },
+    location: {
+      type: Location
+    }
+  }
+})
+
+const UserInput = new GraphQLInputObjectType({
+  name: 'UserInput',
+  fields: {
+    name: { type: new GraphQLNonNull(GraphQLString) },
+    email: { type: GraphQLString },
+    location: {
+      type: new GraphQLNonNull(GraphQLString)
+    }
+  }
+})
+```
