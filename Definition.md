@@ -179,8 +179,10 @@ type FactoryMixedTypeConfig = FactorySimpleTypeConfig |
                                    FactoryTypeConfig |
                                    FactoryConditionalTypeConfigMap;
 
-type FactorySimpleTypeConfig = string |
-                               Array<string> |
+type TypeName = string;
+
+type FactorySimpleTypeConfig = TypeName |
+                               Array<TypeName> |
                                GraphQLObject |
                                Array<GraphQLObject>;
 
@@ -193,7 +195,7 @@ type FactoryTypeConfig = {
   type: FactorySimpleTypeConfig;
   primary?: Boolean;
   nullable?: Boolean;
-  omitFrom? : string | Array<string>;
+  omitFrom? : FactoryTypeEnum | Array<FactoryTypeEnum>;
 }
 ```
 ---
@@ -207,7 +209,11 @@ type FactorySchemaDefinitionMap = {
 }
 
 type FactorySchemaDefinition = {
-  query: string | FactoryTypeConfig;
-  mutation?: string | FactoryTypeConfig;
+  query: TypeName |
+    FactoryTypeConfig |
+    FactoryGQLObjectType;
+  mutation?: TypeName |
+    FactoryTypeConfig |
+    FactoryGQLObjectType;
 }
 ```
