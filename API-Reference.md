@@ -11,4 +11,4 @@ Creates types and schemas from a JSON definition and returns a library with type
 
 **Returns:**
 
-&nbsp;&nbsp;`definitionObject` {[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib)} - An object containing GraphQL objects and schema query helper functions
+&nbsp;&nbsp;[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
