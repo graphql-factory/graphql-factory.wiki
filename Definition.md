@@ -62,7 +62,7 @@ type FactoryFieldConfig = {
 
 **FactoryTypeDefinitionMap**
 
-Determines types and options for a field. Allows multi-type functionality. The `FactoryTypeDefinition` below only documents the additional fields added to a GraphQL object definition of types `GraphQLScalarType`, `GraphQLObjectType`, `GraphQLInputObjectType`, `GraphQLInterfaceType`, `GraphQLUnionType`, and `GraphQLEnumType` notated by `...`
+Determines types and options for a field. Allows multi-type functionality. The `FactoryTypeDefinition` below only documents the additional fields added to a GraphQL object definition of types `GraphQLScalarType`, `GraphQLObjectType`, `GraphQLInputObjectType`, `GraphQLInterfaceType`, `GraphQLUnionType`, and `GraphQLEnumType`. The standard fields are notated by `...`
 
 ```
 type FactoryTypeDefinitionMap = {
