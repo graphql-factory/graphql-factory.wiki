@@ -31,5 +31,5 @@ let definition = {
 * **value5** - Sets the type to non-null and is equivalent to `new GraphQLNonNull(GraphQLString)`
 * **value6** - Equivalent to example field `value5`
 * **value7** - Sets the type to a non-null list and is equivalent to `new GraphQLNonNull(new GraphQLList(GraphQLString))`
-* **value8** - Omits the field from a Multi-Type definition for `Input`
-* **value9** - Omits the field from a Multi-Type definition for types `Object` and `Input`
+* **value8** - Omits the field from a [Multi-Type](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types) definition for `Input`
+* **value9** - Omits the field from a [Multi-Type](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types) definition for types `Object` and `Input`
