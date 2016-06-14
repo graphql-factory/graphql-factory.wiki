@@ -31,7 +31,7 @@ Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-fac
 
 **Parameters:**
 * `info` {[`GraphQLResolveInfo`](http://graphql.org/docs/api-reference-type-system/#graphqlobjecttype)} - Resolve info
-* [`path`] { `string | Array<string>` } - Path in the `FieldConfig` to get
+* [`path`] { [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) | [`Array<string>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) } - Path in the `FieldConfig` to get
 
 **Returns:**
-<br>`object` - the `FieldConfig` object itself or the object at the specified path
+<br>[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) - the `FieldConfig` object itself or the object at the specified path
