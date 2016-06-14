@@ -29,12 +29,33 @@ User: {
   type: { Object: null, Input: null }
 }
 ```
-The following are also equivalent and produce the types 'CustomUser' and 'SimpleUserIn'
+The following are also equivalent and produce the types `CustomUser` and `SimpleUserIn`
 ```
 User: {
   type: [ { Object: 'CustomUser' }, { Input: 'SimpleUserIn' } ]
 }
 User: {
   type: { Object: 'CustomUser', Input: 'SimpleUserIn' },
+}
+```
+
+##### Excluding Fields
+
+In order to exclude certain fields from specific types, the `omitFrom` property can be added to the [`FactoryFieldTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldtypeconfig) with a value of [`FactoryTypeEnum`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypeenum) or an Array of [`FactoryTypeEnum`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypeenum) for each type that the field should be omitted from. The following examples of `User` are equivalent
+```
+User: {
+  type: [ 'Object', 'Input' ],
+  fields: {
+    id: { type: 'String', omitFrom: 'Input' },
+    name: 'String'
+  }
+}
+
+User: {
+  type: [ 'Object', 'Input' ],
+  fields: {
+    id: { type: 'String', omitFrom: [ 'Input' ] },
+    name: 'String'
+  }
 }
 ```
