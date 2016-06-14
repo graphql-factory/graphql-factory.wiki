@@ -1,4 +1,4 @@
-`graphql-factory` relies on a `FactoryDefinitionObject` in order to construct types and schemas. The definition closely follows the documented specification with a few additional fields. The following documentation like the official [`GraphQL documentation'](http://graphql.org/docs/api-reference-type-system/), uses [`FlowType`](https://flowtype.org/docs/objects.html#_) to define types
+`graphql-factory` relies on a `FactoryDefinitionObject` in order to construct types and schemas. The definition closely follows the documented specification with a few additional fields. The following documentation like the official [`GraphQL documentation`](http://graphql.org/docs/api-reference-type-system/), uses [`FlowType`](https://flowtype.org/docs/objects.html#_) to define types
 
 ---
 **FactoryDefinitionObject**
@@ -130,14 +130,14 @@ type FactoryArgumentConfig = {
 ```
 type FactoryMixedTypeConfig = FactorySimpleTypeConfig |
                                    FactoryTypeConfig |
-                                   ConditionalFactoryTypeConfigMap
+                                   FactoryConditionalTypeConfigMap
 
 type FactorySimpleTypeConfig = string |
                                Array<string> |
                                GraphQLObject |
                                Array<GraphQLObject>
 
-type ConditionalFactoryTypeConfigMap = {
+type FactoryConditionalTypeConfigMap = {
   [typeName: FactoryTypeName]: FactorySimpleTypeConfig |
                                FactoryTypeConfig
 }
