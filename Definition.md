@@ -197,3 +197,17 @@ type FactoryTypeConfig = {
 }
 ```
 ---
+##### FactorySchemaDefinitionMap
+
+Contains all schema definitions
+
+```
+type FactorySchemaDefinitionMap = {
+  [schemaName: string]: FactorySchemaDefinition;
+}
+
+type FactorySchemaDefinition = {
+  query: string | FactoryTypeConfig;
+  mutation?: string | FactoryTypeConfig;
+}
+```
