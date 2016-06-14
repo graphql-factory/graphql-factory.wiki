@@ -1,0 +1,1 @@
+In `graphql-js` you are required to create new objects for `GraphQLList` and `GraphQLNonNull` types. Since `graphql-factory` has no new object creation in the definition, field types are defined with a [`FactoryFieldTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig)
