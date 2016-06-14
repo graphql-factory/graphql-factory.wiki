@@ -8,3 +8,4 @@
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
 * [API Reference](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference)
+* [Roadmap](https://github.com/bhoriuchi/graphql-factory/wiki/Roadmap)
