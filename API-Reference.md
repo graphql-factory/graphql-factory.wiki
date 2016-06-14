@@ -15,9 +15,11 @@ Creates types and schemas from a JSON definition and returns a library with type
 Imports/registers types from external libraries for use in the factory definition. The typeName provided will be used as the [`TypeName`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) value for the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap)
 
 **Parameters:**
-* `typeMap` {[`ExternalTypeMap`]()} - A mapping of `TypeName` to to `GraphQLObjectType`
+* `typeMap` {[`ExternalTypeMap`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryregistertypes--typemap-)} - A mapping of `TypeName` to to `GraphQLObjectType`
 ```
 type ExternalTypeMap = {
   [typeName: string]: GraphQLObjectType
 }
 ```
+---
+### @factory.utils
