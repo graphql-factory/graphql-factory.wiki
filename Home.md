@@ -14,7 +14,7 @@
   * [Extendable Fields](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields)
   * External Type Imports
   * Resolve Function Store
-  * Field Resolve Function
+  * [Field Resolve Function](https://github.com/bhoriuchi/graphql-factory/wiki/Field-Resolve-Function)
   * [Multi-Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types)
 * Utils Library
 * [API Reference](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference)
