@@ -15,7 +15,7 @@ type FactoryDefinitionObject = {
 ---
 ##### FactoryLib
 
-Object containing the compiled types and schemas along with the original definition
+Object returned from `Factory.make()` containing the compiled types and schemas along with the original definition
 ```
 type FactoryLib = {
   _definitions: FactoryLibDefinitions,
@@ -86,7 +86,7 @@ type FactoryConditionalFieldConfigMap = {
 }
 ```
 ---
-#### FactoryFieldResolveFn
+##### FactoryFieldResolveFn
 
 The `FactoryFieldResolveFn` is a `GraphQLFieldResolveFn` that has had the `FactoryLibDefinition` object bound to the `this` parameter. This allows you to access the compiled `FactoryLibDefinition` properties inside the resolve which is useful for building resolve functions that handle multiple types/use-cases
 ```
@@ -116,7 +116,7 @@ type FactoryTypeDefinition = FactoryGQLScalarType |
 ---
 ##### FactoryExtendedFieldsConfig
 
-Allows the re-use of `FactoryFieldBundleMap` objects
+Allows the re-use of `FactoryFieldBundleMap` objects with optional overrides to `FactoryFieldConfig` properties
 ```
 type FactoryExtendedFieldsConfig = string<BundleName> |
   FactoryExtendedFieldsBundleMap
