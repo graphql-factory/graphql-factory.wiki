@@ -13,6 +13,30 @@ type FactoryDefinitionObject = {
 }
 ```
 ---
+##### FactoryLib
+
+Object containing the compiled types and schemas along with the original definition
+```
+type FactoryLib = {
+  _definitions: FactoryLibDefinitions,
+  [schemaName: string]: FactorySchemaQueryFn
+}
+
+type FactoryLibDefinitions = {
+  globals: FactoryGlobalMap,
+  utils: FactoryUtilsMap,
+  definition: FactoryDefinitionWithoutGlobalsObject // globals removed
+}
+
+type FactoryUtilsMap = {
+  [utilName: string]: FactoryUtil // See API documentation for Factory.Utils
+}
+
+type FactorySchemaQueryFn = {
+  query: string<GraphQLQuery>
+}
+```
+---
 ##### FactoryGlobalMap
 
 An optional object containing a map of custom properties that can be used in field resolve functions. It is essentially a JavaScript object
@@ -52,7 +76,7 @@ type FactoryFieldConfigMap = {
 type FactoryFieldConfig = {
   type: FactoryTypeDefinitionMap;
   args?: FactoryArgumentConfigMap;
-  resolve?: GraphQLFieldResolveFn;
+  resolve?: FactoryFieldResolveFn;
   deprecationReason?: string;
   description?: ?string;
 }
@@ -62,7 +86,18 @@ type FactoryConditionalFieldConfigMap = {
 }
 ```
 ---
+#### FactoryFieldResolveFn
 
+The `FactoryFieldResolveFn` is a `GraphQLFieldResolveFn` that has had the `FactoryLibDefinition` object bound to the `this` parameter. This allows you to access the compiled `FactoryLibDefinition` properties inside the resolve which is useful for building resolve functions that handle multiple types/use-cases
+```
+type FactoryFieldResolveFn = (
+  source?: any,
+  args?: {[argName: string]: any},
+  context?: any,
+  info?: GraphQLResolveInfo
+) => any
+```
+---
 ##### FactoryTypeDefinitionMap
 
 Determines types and options for a field. Allows multi-type functionality
