@@ -53,8 +53,10 @@ type FactoryExternalTypeMap = {
 Mapping of `Function` objects
 ```
 type FactoryFunctionMap = {
-  [functionName: string]: Function
+  [functionName: FactoryFunctionName]: Function
 }
+
+type FactoryFunctionName = string;
 ```
 ---
 ##### FactoryGlobalMap
@@ -96,7 +98,7 @@ type FactoryFieldConfigMap = {
 type FactoryFieldConfig = {
   type: FactoryTypeDefinitionMap;
   args?: FactoryArgumentConfigMap;
-  resolve?: FactoryFieldResolveFn;
+  resolve?: FactoryFieldResolveFn | FactoryFunctionName;
   deprecationReason?: string;
   description?: ?string;
 }
@@ -162,9 +164,9 @@ type FactoryGQLScalarType = {
   type: "Scalar";
   name?: string;
   description?: ?string;
-  serialize: (value: mixed) => ?InternalType;
-  parseValue?: (value: mixed) => ?InternalType;
-  parseLiteral?: (valueAST: Value) => ?InternalType;
+  serialize: (value: mixed) => ?InternalType | FactoryFunctionName;
+  parseValue?: (value: mixed) => ?InternalType | FactoryFunctionName;
+  parseLiteral?: (valueAST: Value) => ?InternalType | FactoryFunctionName;
 }
 ```
 ---
@@ -178,7 +180,8 @@ type FactoryGQLObjectType = {
   name?: string;
   interfaces?: FactoryInterfaceConfig;
   fields: FactoryFieldConfigMap;
-  isTypeOf?: (value: any, info?: GraphQLResolveInfo) => boolean;
+  isTypeOf?: (value: any, info?: GraphQLResolveInfo) => boolean |
+    FactoryFunctionName;
   description?: ?string
 }
 ```
@@ -192,7 +195,8 @@ type FactoryGQLInterfaceType = {
   extendFields?: FactoryExtendFieldsConfig;
   name?: string
   fields: FactoryFieldConfigMap;
-  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType,
+  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType |
+    FactoryFunctionName,
   description?: ?string
 }
 ```
@@ -205,7 +209,8 @@ type FactoryGQLUnionType = {
   type: "Union";
   name?: string,
   types: Array<TypeName>,
-  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType,
+  resolveType?: (value: any, info?: GraphQLResolveInfo) => ?GraphQLObjectType |
+    FactoryFunctionName,
   description?: ?string
 }
 ```
