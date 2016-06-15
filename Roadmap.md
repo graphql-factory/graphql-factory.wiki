@@ -3,7 +3,7 @@
 ### 0.3.0
 * Define a plug-in format/structure that allows multiple `FactoryDefinitionObject` objects to be merged
 * Deprecate `registerTypes` method
-* Schema and type version support
+* Definition versioning support
 
 ## Completed
 
