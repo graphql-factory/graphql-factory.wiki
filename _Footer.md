@@ -1,0 +1,1 @@
+[Introduction >>](https://github.com/bhoriuchi/graphql-factory/wiki/Introduction)
