@@ -16,7 +16,7 @@ Creates types and schemas from a JSON definition and returns a library with type
 **Returns:**
 <br>[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
 
-#### `.registerTypes` ( `typeMap` ) - **DEPRECATING 0.3.0**
+#### `.registerTypes` ( `typeMap` ) - **DEPRECATING in 0.3.0**
 Imports/registers types from external libraries for use in the factory definition. The typeName provided will be used as the [`TypeName`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) value for the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap)
 
 **Parameters:**
