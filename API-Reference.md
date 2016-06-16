@@ -47,3 +47,13 @@ Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-fac
 
 **Returns:**
 <br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - The name of the type
+
+#### `.getRootFieldDef` ( `info`, [`path`] )
+Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) to get factory definition for the root/top level field in a query/mutation
+
+**Parameters:**
+* `info` {[`GraphQLResolveInfo`](http://graphql.org/docs/api-reference-type-system/#graphqlobjecttype)} - Resolve info
+* [`path`] { [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) | [`Array<string>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) } - Path in the field definition to get
+
+**Returns:**
+<br>[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) - The field definition
