@@ -57,3 +57,13 @@ Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-fac
 
 **Returns:**
 <br>[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) - The field definition
+
+#### `.getFieldPath` ( `info`, [`maxDepth=50`] )
+Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldresolvefn) to get the field path to the current resolved field
+
+**Parameters:**
+* `info` {[`GraphQLResolveInfo`](http://graphql.org/docs/api-reference-type-system/#graphqlobjecttype)} - Resolve info
+* [`maxDepth=50`] { [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - maximum depth to traverse before returning
+
+**Returns:**
+<br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) } - The field path array
