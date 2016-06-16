@@ -68,4 +68,4 @@ Used inside a [`FactoryFieldResolveFn`](https://github.com/bhoriuchi/graphql-fac
 * [`maxDepth=50`] { [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - maximum depth to traverse before returning
 
 **Returns:**
-<br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) } - The field path array
+<br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) - The field path array
