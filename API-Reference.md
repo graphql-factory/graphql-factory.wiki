@@ -4,8 +4,9 @@
   * [`.utils`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryutils)
     * [`.getTypeConfig` ( `info`, [`path`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#gettypeconfig--info-path-)
     * [`.getReturnTypeName` ( `info` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getreturntypename--info-)
-    * [`.getRootFieldDef` ( `info` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getrootfielddef--info-path-)
-    * [`.getFieldPath` ( `info`, [`maxDepth=50`] ) ](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getfieldpath--info-maxdepth50-)
+    * [`.getRootFieldDef` ( `info`, [`path`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getrootfielddef--info-path-)
+    * [`.getFieldPath` ( `info`, [`maxDepth=50`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#getfieldpath--info-maxdepth50-)
+
 ---
 ### @factory
 #### `.make` ( `definition` )
