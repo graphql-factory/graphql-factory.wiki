@@ -353,5 +353,8 @@ type FactorySchemaDefinition = {
   mutation?: TypeName |
     FactoryFieldTypeConfig |
     FactoryGQLObjectType;
+  subscription?: TypeName |
+    FactoryFieldTypeConfig |
+    FactoryGQLObjectType;
 }
 ```
