@@ -7,6 +7,7 @@ When working with a resolve function it may be beneficial to have information ab
 GraphQLSchema._factory = {
   key: string, // key name for the schema in the definition
   queryDef: object, // the object definition for the schemas query
-  mutationDef: object // the object definition for the schemas mutation
+  mutationDef: object, // the object definition for the schemas mutation
+  subscriptionDef: object, // the object definition for the schemas subscription
 }
 ```
