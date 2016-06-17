@@ -11,3 +11,4 @@ GraphQLSchema._factory = {
   subscriptionDef: object, // the object definition for the schemas subscription
 }
 ```
+The `_factory` field is 
