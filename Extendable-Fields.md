@@ -2,6 +2,7 @@ Often there are objects that share the same fields. In order to minimize redunda
 
 * [Basic Example](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields#basic-example)
 * [Extended Field Override Example](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields#extended-field-override-example)
+* [Extended Field Template Example](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields#extended-field-template-example)
 
 ### Basic Example
 
@@ -159,3 +160,89 @@ GroupMutation: {
   }
 }
 ```
+
+### Extended Field Template Example
+
+In the event you have one or more re-usable fields that need to be used multiple times in the same schema, you will need unique names for each. GraphQL Factory allows you to accomplish this by specifying an array of [FactoryFieldConfigOverrideMap](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryextendedfieldsconfig) with unique `name` properties in each. You may also omit the `name` property and the original field name will be suffixed by the array index.
+
+This example builds off of the [Extended Field Override Example](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields#extended-field-override-example).
+
+```
+let definition = {
+  fields: {
+    Entity: {
+      id: { type: 'String', nullable: false },
+      name: 'String'
+    },
+    Email: {
+      email: { type: 'String', nullable: false }
+      secondaryEmail: 'String'
+    },
+    EntityMutation: {
+      create: {
+        type: 'String',
+        resolve: createEntity
+      }
+    }
+  },
+  types: {
+    User: {
+      extendFields: ['Entity', 'Email']
+    },
+    Group: {
+      extendFields: 'Entity',
+      fields: {
+        users: ['User']
+      }
+    },
+    UserMutation: {
+      extendFields: {
+        EntityMutation: {
+          create: [
+            {
+              name: 'createUser',
+              type: 'User'
+            },
+            {
+              type: 'Number'
+            }
+          ]
+        }
+      }
+    },
+    GroupMutation: {
+      extendFields: {
+        EntityMutation: {
+          create: {
+            type: 'Group'
+          }
+        }
+      }
+    }
+  },
+  schemas: {
+    ...
+  }
+}
+```
+
+### Breakdown
+
+In this example we set the value of the `create` in the `EntityMutation` extended field configuration to an array with two [Extended Field Override Example](https://github.com/bhoriuchi/graphql-factory/wiki/Extendable-Fields#extended-field-override-example).
+
+```js
+EntityMutation: {
+  create: [
+    {
+      name: 'createUser',
+      type: 'User'
+    },
+    {
+      type: 'Number'
+    }
+  ]
+}
+```
+The first definition has its `name` property set so this will create a mutation named `createUser` with a return type `User`. The second definition does not have a `name` property so it will be named `create1` since it is at array index `1` of the extended property `create`'s extended field configuration
+
+Note that the mutation `create` will not exist
