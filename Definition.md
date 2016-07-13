@@ -148,7 +148,8 @@ type FactoryExtendedFieldsBundleMap = {
 }
 
 type FactoryFieldMergeMap = {
-  [fieldName: string]: FactoryFieldConfigOverrideMap
+  [fieldName: string]: FactoryFieldConfigOverrideMap |
+    Array<FactoryFieldConfigOverrideMap>
 }
 
 type FactoryFieldConfigOverrideMap = {
