@@ -243,6 +243,6 @@ EntityMutation: {
   ]
 }
 ```
-The first definition has its `name` property set so this will create a mutation named `createUser` with a return type `User`. The second definition does not have a `name` property so it will be named `create1` since it is at array index `1` of the extended property `create`'s extended field configuration
+The first definition has its `name` property set so this will create a mutation named `createUser` with a return type `User`. The second definition does not have a `name` property so it will be named `create1` since it is at array index `1` of the extended property `create`'s extended field configuration and will have a `Number` return type.
 
 Note that the mutation `create` will not exist
