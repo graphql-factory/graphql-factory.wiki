@@ -9,6 +9,12 @@ Multiple plugins can be specified in a single call to `plugin` by passing an arr
 import UserPlugin from './plugins/User'
 import GroupPlugin from './plugins/Group'
 
+/*
+Or
+factory.plugin(UserPlugin)
+factory.plugin(GroupPlugin)
+*/
+
 factory.plugin([UserPlugin, GroupPlugin])
 
 Lib = factory.make({
