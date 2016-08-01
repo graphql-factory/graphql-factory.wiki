@@ -35,7 +35,11 @@ type FactoryUtilsMap = {
 }
 
 type FactorySchemaQueryFn = {
-  query: string<GraphQLQuery>
+  query: string<GraphQLQuery>,
+  rootValue?: ?any,
+  contextValue?: ?any,
+  variableValues?: ?{[key: string]: any},
+  operationName?: ?string
 }
 ```
 ---
