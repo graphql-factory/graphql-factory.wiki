@@ -1,4 +1,5 @@
 * [`factory`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factory)
+  * [`.plugin` ( `plugins` ) ](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#plugin--plugins-)
   * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#make--definition-)
   * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#registertypes--typemap-) - **DEPRECATED as of 0.3.0**
   * [`.utils`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryutils)
@@ -9,6 +10,12 @@
 
 ---
 ### @factory
+#### `.plugin` ( `plugins` )
+Merges external Factory definitions into the current. Can be called multiple times to add new plugins or with an array of plugins
+
+**Parameters:**
+* `plugins` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject) | [`Array<FactoryDefinitionObject>`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject) } - One or more definition objects
+
 #### `.make` ( `definition` )
 Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functions
 
