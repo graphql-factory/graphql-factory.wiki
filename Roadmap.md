@@ -1,10 +1,12 @@
 ## Upcomming
 
+
+## Completed
+
 ### 0.3.0
 * Define a plug-in format/structure that allows multiple `FactoryDefinitionObject` objects to be merged
 * Deprecate `registerTypes` method
-
-## Completed
+* Add optional graphql arguments
 
 ### 0.2.7
 * Add `functions` property to `FactoryDefinitionObject` and reference functions by their key in that object
