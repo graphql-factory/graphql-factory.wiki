@@ -140,11 +140,11 @@ type FactoryTypeDefinition = FactoryGQLScalarType |
   FactoryGQLEnumType;
 ```
 ---
-##### FactoryExtendedFieldsConfig
+##### FactoryExtendFieldsConfig
 
 Allows the re-use of `FactoryFieldBundleMap` objects with optional overrides to `FactoryFieldConfig` properties
 ```
-type FactoryExtendedFieldsConfig = string<BundleName> |
+type FactoryExtendFieldsConfig = string<BundleName> |
   FactoryExtendedFieldsBundleMap
 
 type FactoryExtendedFieldsBundleMap = {
