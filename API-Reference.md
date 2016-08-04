@@ -1,6 +1,7 @@
 * [`factory`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factory)
   * [`.plugin` ( `plugins` ) ](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#plugin--plugins-)
-  * [`.make` ( `definition` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#make--definition-)
+  * [`.make` ( `definition`, [`options`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#make--definition-)
+  * [`.compile` ( `definition` ) ]()
   * [`.registerTypes` ( `typeMap` )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#registertypes--typemap-) - **DEPRECATED as of 0.3.0**
   * [`.utils`](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#factoryutils)
     * [`.getTypeConfig` ( `info`, [`path`] )](https://github.com/bhoriuchi/graphql-factory/wiki/API-Reference#gettypeconfig--info-path-)
@@ -16,14 +17,25 @@ Merges external Factory definitions into the current. Can be called multiple tim
 **Parameters:**
 * `plugins` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject) | [`Array<FactoryDefinitionObject>`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject) } - One or more definition objects
 
-#### `.make` ( `definition` )
+#### `.make` ( `definition`, [`options`] )
 Creates types and schemas from a JSON definition and returns a library with types, schemas, and helper functions
 
 **Parameters:**
 * `definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)} - An object containing definition objects
+* [`options`] { `Object` } - Options hash *as of 0.4.0*
+  * [`compile=true`] - When false, the compile step will not be performed and the types module will handle the expansion of multi-types, extended fields, etc.
 
 **Returns:**
 <br>[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
+
+#### `.compile` ( `definition` ) - *as of 0.4.0*
+Expands all multi-types, extended fields, conditional fields, etc into individual definitions and moves objects defined in the schema to their own type objects
+
+**Parameters**
+* `definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)} - An object containing definition objects
+
+**Returns**
+<br>[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject) - An expanded definition
 
 #### `.registerTypes` ( `typeMap` ) - **DEPRECATED as of 0.3.0**
 Imports/registers types from external libraries for use in the factory definition. The typeName provided will be used as the [`TypeName`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) value for the [`FactoryTypeDefinition`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypedefinitionmap)
