@@ -24,6 +24,7 @@ Creates types and schemas from a JSON definition and returns a library with type
 * `definition` {[`FactoryDefinitionObject`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorydefinitionobject)} - An object containing definition objects
 * [`options`] { `Object` } - Options hash *as of 0.4.0*
   * [`compile=true`] - When false, the compile step will not be performed and the types module will handle the expansion of multi-types, extended fields, etc.
+  * [`plugin`] { `Array<FactoryDefinitionObject> | FactoryDefinitionObject` } - Factory definition plugins *as of 0.4.1*
 
 **Returns:**
 <br>[`FactoryLib`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
