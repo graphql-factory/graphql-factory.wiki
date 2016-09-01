@@ -8,7 +8,7 @@
 
 ## Documentation
 
-* [Introduction](../Introduction)
+* [Introduction](./Introduction)
 * [Tutorials](https://github.com/bhoriuchi/graphql-factory/wiki/Tutorials)
 * [Examples](https://github.com/bhoriuchi/graphql-factory/wiki/Examples)
 * [Definition](https://github.com/bhoriuchi/graphql-factory/wiki/Definition)
