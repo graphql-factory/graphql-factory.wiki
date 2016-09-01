@@ -1,13 +1,13 @@
 Some objects may be very similar in definition but different in type. If only a few properties are different, it would be more efficient to be able to create a single definition that is able to produce more than one type. This is what using `Multi-Types` provides. In practice, `Object` and `Input` are the most efficient multi-types
 
-* [Create](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#create)
-* [Name](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#name)
-* [Exclude Fields](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#excluding-fields)
-* [Conditional Field Types](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#conditional-field-types)
-* [Example](https://github.com/bhoriuchi/graphql-factory/wiki/Multi-Types#example)
+* [Create](./Multi-Types#create)
+* [Name](./Multi-Types#name)
+* [Exclude Fields](./Multi-Types#excluding-fields)
+* [Conditional Field Types](./Multi-Types#conditional-field-types)
+* [Example](./Multi-Types#example)
 
 ##### Create
-To create a multi-type definition you need to provide more than one type in a type definition's [`FactoryMixedTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig).
+To create a multi-type definition you need to provide more than one type in a type definition's [`FactoryMixedTypeConfig`](./Definition#factorymixedtypeconfig).
 ```
 User: {
   type: [ 'Object', Input ],
@@ -15,10 +15,10 @@ User: {
 }
 ```
 ##### Name
-If no names are provided in the [`FactoryMixedTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig), the name value + the shortened type name will be used (e.g. `UserInput`) for all types except "Object" which will use the name value (e.g. `User`).
+If no names are provided in the [`FactoryMixedTypeConfig`](./Definition#factorymixedtypeconfig), the name value + the shortened type name will be used (e.g. `UserInput`) for all types except "Object" which will use the name value (e.g. `User`).
 
 The following are all equivalent and produce a types `User` and `UserInput`
-```
+```js
 User: {
   type: [ 'Object', 'Input' ]
 }
@@ -36,7 +36,7 @@ User: {
 }
 ```
 The following are also equivalent and produce the types `CustomUser` and `SimpleUserIn`
-```
+```js
 User: {
   type: [ { Object: 'CustomUser' }, { Input: 'SimpleUserIn' } ]
 }
@@ -47,10 +47,10 @@ User: {
 
 ##### Excluding Fields
 
-In order to exclude certain fields from specific types, the `omitFrom` property can be added to the [`FactoryFieldTypeConfig`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factoryfieldtypeconfig) with a value of [`FactoryTypeEnum`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypeenum) or an Array of [`FactoryTypeEnum`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorytypeenum) for each type that the field should be omitted from.
+In order to exclude certain fields from specific types, the `omitFrom` property can be added to the [`FactoryFieldTypeConfig`](./Definition#factoryfieldtypeconfig) with a value of [`FactoryTypeEnum`](./Definition#factorytypeenum) or an Array of [`FactoryTypeEnum`](./Definition#factorytypeenum) for each type that the field should be omitted from.
 
 The following examples of `User` are equivalent and will result in the `User` type having fields `id` and `name` while the `UserInput` type will only have the field `name`
-```
+```js
 User: {
   type: [ 'Object', 'Input' ],
   fields: {
@@ -74,8 +74,8 @@ When creating multi-types, the type of a field may be different for each of the 
 
 An example of this is when creating an `Object`/`Input` multi type that requires a field be a string when the type is an `Input` and a defined type when it is an `Object`
 
-To achieve this, a [`FactoryConditionalTypeConfigMap`](https://github.com/bhoriuchi/graphql-factory/wiki/Definition#factorymixedtypeconfig) can be used
-```
+To achieve this, a [`FactoryConditionalTypeConfigMap`](./Definition#factorymixedtypeconfig) can be used
+```js
 Location: {...}
 
 User: {
@@ -94,7 +94,7 @@ User: {
 
 Pulling all of the previous concepts
 
-```
+```js
 let definition = {
   types: {
     User: {
@@ -130,7 +130,7 @@ let definition = {
 
 Creates
 
-```
+```js
 const User = new GraphQLObject({
   name: 'User',
   fields: {
