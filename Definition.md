@@ -4,7 +4,7 @@
 ##### FactoryDefinitionObject
 
 An object containing all of the definition information that is passed to make for compilation
-```
+```js
 type FactoryDefinitionObject = {
   globals?: ?FactoryGlobalMap;
   fields?: ?FactoryFieldBundleMap;
@@ -18,7 +18,7 @@ type FactoryDefinitionObject = {
 ##### FactoryLib
 
 Object returned from `Factory.make()` containing the compiled types and schemas along with the original definition
-```
+```js
 type FactoryLib = {
   _definitions: FactoryLibDefinitions,
   [schemaName: string]: FactorySchemaQueryFn
@@ -46,7 +46,7 @@ type FactorySchemaQueryFn = {
 ##### FactoryExternalTypeMap
 
 Mapping of `GraphQLObjectType` objects
-```
+```js
 type FactoryExternalTypeMap = {
   [typeName: string]: GraphQLObjectType
 }
@@ -55,7 +55,7 @@ type FactoryExternalTypeMap = {
 ##### FactoryFunctionMap
 
 Mapping of `Function` objects
-```
+```js
 type FactoryFunctionMap = {
   [functionName: FactoryFunctionName]: Function
 }
@@ -66,7 +66,7 @@ type FactoryFunctionName = string;
 ##### FactoryGlobalMap
 
 An optional object containing a map of custom properties that can be used in field resolve functions. It is essentially a JavaScript object
-```
+```js
 type FactoryGlobalMap = {
   [key: string]: ?any;
 }
@@ -75,13 +75,13 @@ type FactoryGlobalMap = {
 ##### FactoryFieldBundleMap
 
 Bundle maps are used to re-use one or more fields in a `GraphQLObjectType` or `GraphQLInputObjectType` using the `extendFields` control property
-```
+```js
 type FactoryFieldBundleMap = {
   [bundleName: string]: FactoryFieldConfigMap;
 }
 ```
 **Example**
-```
+```js
 {
   Entity: {
     id: { type: 'String', nullable: false },
@@ -93,7 +93,7 @@ type FactoryFieldBundleMap = {
 ##### FactoryFieldConfigMap
 
 An augmented `GraphQL` field config type definition
-```
+```js
 type FactoryFieldConfigMap = {
   [fieldName: string]: FactoryFieldConfig |
     FactoryConditionalFieldConfigMap;
@@ -115,7 +115,7 @@ type FactoryConditionalFieldConfigMap = {
 ##### FactoryFieldResolveFn
 
 The `FactoryFieldResolveFn` is a `GraphQLFieldResolveFn` that has had the `FactoryLibDefinitions` object bound to the `this` parameter. This allows you to access the compiled `FactoryLibDefinitions` properties inside the resolve which is useful for building resolve functions that handle multiple types/use-cases
-```
+```js
 type FactoryFieldResolveFn = (
   source?: any,
   args?: {[argName: string]: any},
@@ -127,7 +127,7 @@ type FactoryFieldResolveFn = (
 ##### FactoryTypeDefinitionMap
 
 Determines types and options for a field. Allows multi-type functionality
-```
+```js
 type FactoryTypeDefinitionMap = {
   [typeName: string]: FactoryTypeDefinition;
 }
@@ -143,7 +143,7 @@ type FactoryTypeDefinition = FactoryGQLScalarType |
 ##### FactoryExtendFieldsConfig
 
 Allows the re-use of `FactoryFieldBundleMap` objects with optional overrides to `FactoryFieldConfig` properties
-```
+```js
 type FactoryExtendFieldsConfig = string<BundleName> |
   FactoryExtendedFieldsBundleMap
 
@@ -164,7 +164,7 @@ type FactoryFieldConfigOverrideMap = {
 ##### FactoryGQLScalarType
 
 Modified `GraphQLScalarType`
-```
+```js
 type FactoryGQLScalarType = {
   type: "Scalar";
   name?: string;
@@ -178,7 +178,7 @@ type FactoryGQLScalarType = {
 ##### FactoryGQLObjectType
 
 Modified `GraphQLObjectType`
-```
+```js
 type FactoryGQLObjectType = {
   type?: "Object";
   extendFields?: FactoryExtendFieldsConfig;
@@ -194,7 +194,7 @@ type FactoryGQLObjectType = {
 ##### FactoryGQLInterfaceType
 
 Modified `GraphQLInterfaceType`
-```
+```js
 type FactoryGQLInterfaceType = {
   type: "Interface";
   extendFields?: FactoryExtendFieldsConfig;
@@ -209,7 +209,7 @@ type FactoryGQLInterfaceType = {
 ##### FactoryGQLUnionType
 
 Modified `GraphQLUnionType`
-```
+```js
 type FactoryGQLUnionType = {
   type: "Union";
   name?: string,
@@ -223,7 +223,7 @@ type FactoryGQLUnionType = {
 ##### FactoryGQLEnumType
 
 Modified `GraphQLEnumType`
-```
+```js
 type FactoryGQLEnumType = {
   type: "Enum";
   name?: string;
@@ -242,7 +242,7 @@ type FactoryEnumValueConfigMap = {
 ##### FactoryGQLInputObjectType
 
 Modified `GraphQLInputObjectType`
-```
+```js
 type FactoryGQLInputObjectType = {
   type: "Input";
   extendFields?: FactoryExtendFieldsConfig;
@@ -255,7 +255,7 @@ type FactoryGQLInputObjectType = {
 ##### FactoryTypeEnum
 
 Shortened identifiers for core GraphQL types
-```
+```js
 type FactoryTypeEnum = "Object" |
   "Enum" | 
   "Input" |
@@ -267,7 +267,7 @@ type FactoryTypeEnum = "Object" |
 ##### FactoryPrimitiveTypeEnum
 
 Shortened identifiers for core GraphQL primitive types
-```
+```js
 type FactoryPrimitiveTypeEnum = "String" | 
   "Int" | 
   "Boolean" | 
@@ -279,7 +279,7 @@ type FactoryPrimitiveTypeEnum = "String" |
 ##### FactoryMultiTypeMap
 
 A mapping of object types to their names. Missing, undefined, null, or empty string ('') values default to the `typeKey` for "Object" and the `typeKey` + `FactoryTypeEnum` for all other types
-```
+```js
 type FactoryMultiTypeMap = {
   [type: FactoryTypeEnum]: ?string;
 }
@@ -289,7 +289,7 @@ type FactoryMultiTypeMap = {
 ##### FactoryMixedMultiType
 
 A mixed type
-```
+```js
 type FactoryMixedMultiType = FactoryTypeEnum | FactoryMultiTypeMap;
 ```
 ---
@@ -297,7 +297,7 @@ type FactoryMixedMultiType = FactoryTypeEnum | FactoryMultiTypeMap;
 ##### FactoryArgumentConfigMap
 
 Argument map
-```
+```js
 type FactoryArgumentConfigMap = {
   [argName: string]: FactoryArgumentConfig;
 }
@@ -312,7 +312,7 @@ type FactoryArgumentConfig = {
 
 ##### FactoryMixedTypeConfig
 
-```
+```js
 type FactoryMixedTypeConfig = FactorySimpleTypeConfig |
                                    FactoryFieldTypeConfig |
                                    FactoryConditionalTypeConfigMap;
@@ -333,7 +333,7 @@ type FactoryConditionalTypeConfigMap = {
 ##### FactoryFieldTypeConfig
 
 Field configuration that allows you to specify list, non-null, and multi-type options
-```
+```js
 type FactoryFieldTypeConfig = {
   type: FactorySimpleTypeConfig;
   primary?: Boolean;
@@ -346,7 +346,7 @@ type FactoryFieldTypeConfig = {
 
 Contains all schema definitions
 
-```
+```js
 type FactorySchemaDefinitionMap = {
   [schemaName: string]: FactorySchemaDefinition;
 }
