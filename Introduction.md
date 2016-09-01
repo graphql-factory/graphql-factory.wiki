@@ -15,7 +15,7 @@ Though this is true, I found myself writing a lot of redundant code for similar 
 * Provide a single object that contains all of the object types along with helper methods for executing GraphQL queries
 
 By creating a library with these requirements, this
-```
+```js
 const UserGroup = new GraphQLObjectType({
   name: 'UserGroup',
   fields: {
@@ -84,7 +84,7 @@ const UserSchema = new GraphQLSchema({
 
 ```
 Becomes
-```
+```js
 import * as graphql from 'graphql'
 import GraphQLFactory from 'graphql-factory'
 
