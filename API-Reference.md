@@ -9,7 +9,7 @@
     * [`.getRootFieldDef` ( `info`, [`path`] )](./API-Reference#getrootfielddef--info-path-)
     * [`.getFieldPath` ( `info`, [`maxDepth=50`] )](./API-Reference#getfieldpath--info-maxdepth50-)
     * [`.toObjectString` ( `object` )](./API-Reference#toobjectstring--object---since-v044)
-    * [`.Enum` ( `name` )]()
+    * [`.Enum` ( `name` )](./API-Reference#enum--name----since-v044)
 
 ---
 ## @factory
