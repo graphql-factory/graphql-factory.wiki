@@ -31,7 +31,7 @@ Creates types and schemas from a JSON definition and returns a library with type
 **Returns:**
 <br>[`FactoryLib`](./Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
 
-### `.compile` ( `definition` ) - *as of 0.4.0*
+### `.compile` ( `definition` ) - *since 0.4.0*
 Expands all multi-types, extended fields, conditional fields, etc into individual definitions and moves objects defined in the schema to their own type objects
 
 **Parameters**
