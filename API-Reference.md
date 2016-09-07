@@ -89,3 +89,22 @@ Used inside a [`FactoryFieldResolveFn`](./Definition#factoryfieldresolvefn) to g
 
 **Returns:**
 <br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) - The field path array
+
+### `.toObjectString` ( `object`) - *since v0.4.4*
+Used to serialize a JavaScript object into a usable GraphQL string
+
+**Parameters:**
+* `object` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Object to serialize
+
+**Returns:**
+<br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - Serialized object
+
+### `.Enum` ( `name` ) - *since v0.4.4*
+Used with the the `toObjectString` method to identify that a value should be treated as an Enum when serialized
+
+**Parameters:**
+* `name` {[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string)} - Enum name
+
+**Returns:**
+<br>`EnumType` - Simple object with a `value` field
+
