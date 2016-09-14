@@ -8,7 +8,7 @@
     * [`.getReturnTypeName` ( `info` )](./API-Reference#getreturntypename--info-)
     * [`.getRootFieldDef` ( `info`, [`path`] )](./API-Reference#getrootfielddef--info-path-)
     * [`.getFieldPath` ( `info`, [`maxDepth=50`] )](./API-Reference#getfieldpath--info-maxdepth50-)
-    * [`.toObjectString` ( `object` )](./API-Reference#toobjectstring--object---since-v044)
+    * [`.toObjectString` ( `object`, [`options`] )](./API-Reference#toobjectstring--object---since-v044)
     * [`.Enum` ( `name` )](./API-Reference#enum--name----since-v044)
 
 ---
@@ -92,12 +92,14 @@ Used inside a [`FactoryFieldResolveFn`](./Definition#factoryfieldresolvefn) to g
 **Returns:**
 <br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) - The field path array
 
-### `.toObjectString` ( `object`) - *since v0.4.4*
+### `.toObjectString` ( `object`, [`options`]) - *since v0.4.4*
 Used to serialize a JavaScript object into a usable GraphQL string
 
 **Parameters:**
 * `object` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Object to serialize
-
+* `options` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Options hash
+  * `keepNulls=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - keep nulls in the output string when true
+  * `noOuterBraces=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - removes outer `{}` or `[]` from the output string when true
 **Returns:**
 <br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - Serialized object
 
