@@ -8,7 +8,7 @@
     * [`.getReturnTypeName` ( `info` )](./API-Reference#getreturntypename--info-)
     * [`.getRootFieldDef` ( `info`, [`path`] )](./API-Reference#getrootfielddef--info-path-)
     * [`.getFieldPath` ( `info`, [`maxDepth=50`] )](./API-Reference#getfieldpath--info-maxdepth50-)
-    * [`.toObjectString` ( `object`, [`options`] )](./API-Reference#toobjectstring--object---since-v044)
+    * [`.toObjectString` ( `object`, [`options`] )](./API-Reference#toobjectstring--object-options---since-v044)
     * [`.Enum` ( `name` )](./API-Reference#enum--name----since-v044)
 
 ---
