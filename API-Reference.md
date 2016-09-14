@@ -100,6 +100,7 @@ Used to serialize a JavaScript object into a usable GraphQL string
 * `options` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Options hash
   * `keepNulls=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - keep nulls in the output string when true
   * `noOuterBraces=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - removes outer `{}` or `[]` from the output string when true
+  * `safeQuotes=true` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - Escapes `"` in strings when `true`
 **Returns:**
 <br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - Serialized object
 
