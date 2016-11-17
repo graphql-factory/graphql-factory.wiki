@@ -93,14 +93,14 @@ Used inside a [`FactoryFieldResolveFn`](./Definition#factoryfieldresolvefn) to g
 <br>[`Array<string | number>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/array) - The field path array
 
 ### `.toObjectString` ( `object`, [`options`]) - *since v0.4.4*
-Used to serialize a JavaScript object into a usable GraphQL string
+Used to serialize a JavaScript object into a usable GraphQL string. Enums can be specified by using the string syntax `Enum::<ENUM>` or by using the `factory.utils.Enum(value)` function
 
 **Parameters:**
 * `object` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Object to serialize
 * `options` {[`object`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)} - Options hash
   * `keepNulls=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - keep nulls in the output string when true
   * `noOuterBraces=false` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - removes outer `{}` or `[]` from the output string when true
-  * `safeQuotes=true` {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - Escapes `"` in strings when `true`
+  * `safeQuotes=true` **DEPRECATED in 0.4.8** {[`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean)} - Escapes `"` in strings when `true`
 
 **Returns:**
 <br>[`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string) - Serialized object
