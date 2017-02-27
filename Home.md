@@ -21,6 +21,7 @@
   * [Field Resolve Function](./Field-Resolve-Function)
   * [Multi-Types](./Multi-Types)
   * [Schema Properties](./Schema-Properties)
+* [Resolve Middleware](./Resolve-Middleware)
 * [Utils Library](./Utils-Library)
 * [Plugins](./Plugins)
 * [API Reference](./API-Reference)
