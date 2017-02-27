@@ -5,6 +5,7 @@
 * [Examples](./Examples)
 * [Definition](./Definition)
 * [Definition Features](./Definition-Features)
+  * [Resolve Middleware](./Resolve-Middleware)
   * [Globals](./Globals)
   * [Field Type Configuration](./Field-Type-Config)
   * [Extendable Fields](./Extendable-Fields)
