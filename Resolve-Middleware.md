@@ -1,3 +1,5 @@
+**Since v1.2.0**
+
 Resolve middleware allows you to execute one or more global functions before or after a field resolve. This can be useful if there is a block of code that runs before every resolve (i.e. ACL checks) or after every resolve (i.e masking sensitive data)
 
 Middleware is added in the `options` of the `make` method
