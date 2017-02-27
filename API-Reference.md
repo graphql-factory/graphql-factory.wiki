@@ -27,6 +27,10 @@ Creates types and schemas from a JSON definition and returns a library with type
 * [`options`] { `Object` } - Options hash *as of 0.4.0*
   * [`compile=true`] - When false, the compile step will not be performed and the types module will handle the expansion of multi-types, extended fields, etc.
   * [`plugin`] { `Array<FactoryDefinitionObject> | FactoryDefinitionObject` } - Factory definition plugins *as of 0.4.1*
+  * [`beforeMiddleware`] { `Array<Function> | Function` } - resolve middleware *since 1.2.0*
+  * [`afterMiddleware`] { `Array<Function> | Function` } - resolve middleware *since 1.2.0*
+  * [`beforeTimeout=5000`] { `Number` } - time in ms before `beforeMiddleware` times out and resolves to an error
+  * [`afterTimeout=5000`] { `Number` } - time in ms before `afterMiddleware` times out and resolves to an error
 
 **Returns:**
 <br>[`FactoryLib`](./Definition#factorylib) - An object containing GraphQL objects and schema query helper functions
