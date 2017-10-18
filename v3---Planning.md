@@ -27,23 +27,23 @@ The future API will be chain-able allowing the user to build a configuration via
 #### .use(plugin)
 Registers a plugin
 
-### .function (fn:Function, name:String)
+#### .function (fn:Function, name:String)
 Registers a function in the definition
 
-### .type (typeDefOrObject [,name:String])
+#### .type (typeDefOrObject [,name:String])
 Registers a type in the definition
 
 #### .define(definitionOrType)
 Takes a definition or GraphQL native type and merges them into the factory definition
 
-### .definition
+#### .definition
 Returns the factory definition
 
-### .library
+#### .library
 Returns a graphql factory library of compiled schemas/helper methods
 
-### .schemas
+#### .schemas
 Returns a schema hash containing all schemas keyed by name
 
-### .schema
+#### .schema
 Returns a single schema from all combined definitions
