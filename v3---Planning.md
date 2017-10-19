@@ -24,17 +24,11 @@ I am currently planning for the next major release of graphql-factory which will
 
 The future API will be chain-able allowing the user to build a configuration via method calls
 
-#### .use(plugin)
-Registers a plugin
+#### .use(obj, [name])
+Registers a plugin, definition, type, function, etc. Optional name for schema objects and functions
 
-#### .function (fn:Function, name:String)
-Registers a function in the definition
-
-#### .type (typeDefOrObject [,name:String])
-Registers a type in the definition
-
-#### .define(definitionOrType)
-Takes a definition or GraphQL native type and merges them into the factory definition
+### .clone()
+Creates a clone of the FactoryChain from the current position
 
 #### .definition
 Returns the factory definition
