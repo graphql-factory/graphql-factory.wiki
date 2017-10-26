@@ -1,4 +1,4 @@
-# GraphQL Factory
+# GraphQL Factory v2.x Documentation
 
 ## Announcements
 [v3 Planning](https://github.com/graphql-factory/graphql-factory/wiki/v3---Planning) is underway
