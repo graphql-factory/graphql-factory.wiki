@@ -16,6 +16,7 @@ This document provides a specification that can be followed to provide relations
 
 This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and is not a list/array type.
 
+**TLDR**
 At a high level, the id of the related type should be stored in this type's dataset as a non-list value on a field that has this directive applied.
 
 **Arguments**
@@ -58,7 +59,51 @@ const Bar = [
 
 ## belongsTo
 
-This relation
+**Overview**
+
+This relation provides a one-to-one and/or one-to-many relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should reference a value in the source argument, meaning that its foreignKey/id is stored in another type's dataset.
+
+To distinguish between wether to return a single or multiple results, this directive should determine if the parent field type is a list or named type. The `getNullableType` utility should be used to strip `GraphQLNonNull` from the type before examining the parent field type.
+
+**TLDR**
+At a high level, the nested types foreignKey is stored in the parent type.
+
+**Arguments**
+* **type** {`String!`} - The parent field's named type for this relation. Since multiple parent types can reference the same nested type, this field is required to determine if the relation is applicable to the current operation
+* **foreignKey** {`String!`} - The key in the parent type to look for the current types value using the field the relation is applied to
+
+**Example**
+
+```js
+# GraphQL Definition
+type Foo {
+  id: ID! @id
+  name: String!
+  bar: Bar
+}
+type Bar {
+  id: ID! @id @belongsTo(
+    type:"Foo",
+    foreignKey: "bar"
+  )
+  name: String!
+}
+
+// Example Dataset
+const Foo = [
+  {
+    id: 'foo1',
+    name: 'Foo',
+    bar: 'bar1'
+  }
+]
+const Bar = [
+  {
+    id: 'bar1',
+    name: 'Bar'
+  }
+]
+```
 
 ## hasMany
 
