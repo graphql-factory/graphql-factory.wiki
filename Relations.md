@@ -107,4 +107,29 @@ const Bar = [
 
 ## belongsToMany
 
-developing...
+... developing
+
+**Overview**
+
+This relation provides a many-to-many relationship/association. It should create a new type that contains related values. This relation is required on multiple fields in different models in order generate a new type.
+
+**Arguments**
+* **type** {`String!`} - The type that is related
+* **on** {`String!`} - The field on the related type the data in this field maps to
+* **name** {`String`} - The join/connection name to use. Should be the same for other type/fields.
+
+**Example**
+
+```js
+# GraphQL Definition
+type User {
+  id: ID! @id
+  name: String!
+  starred: Link @belongsToMany(type: "Link", on: "id")
+}
+type Link {
+  id: ID! @id
+  url: String!
+  users: User @belongsToMany(type: "User", on: "id")
+}
+```
