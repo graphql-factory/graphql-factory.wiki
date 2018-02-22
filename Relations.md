@@ -29,6 +29,7 @@ At a high level, the id of the related type should be stored in this type's data
 In this example the type `Foo` has the relation defined which means that in the dataset the bar field will contain an `ID` for one `Bar` object
 
 ```js
+# GraphQL Definition
 type Foo {
   id: ID! @id
   name: String!
@@ -38,6 +39,21 @@ type Bar {
   id: ID! @id
   name: String
 }
+
+// Example Dataset
+const Foo = [
+  {
+    id: 'foo1',
+    name: 'Foo',
+    bar: 'bar1'
+  }
+]
+const Bar = [
+  {
+    id: 'bar1',
+    name: 'Bar'
+  }
+]
 ```
 
 ## belongsTo
