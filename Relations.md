@@ -3,21 +3,21 @@ This document provides a specification that can be followed to provide relations
 ## Quick Reference
 * one-to-one
   * [belongsTo](#belongsto)
-  * [hasOne](#hasone)
+  * [has](#has)
 * one-to-many
   * [belongsTo](#belongsto)
-  * [hasMany](#hasmany)
+  * [has](#has)
 * many-to-many
   * [belongsToMany](#belongstomany)
 
-## hasOne
+## has
 
 **Overview**
 
-This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and is NOT a list/array type.
+This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type. If the field type is a list a `hasMany` relationship should be used, otherwise a `hasOne` relationship should be used. The only difference between `hasOne` and `hasMany` is that many returns a list of related objects and the dataset field also holds a list/array or foreign keys where `hasOne` contains a single value.
 
 **TLDR**
-At a high level, the id of the related type should be stored in this type's dataset as a non-list value on a field that has this directive applied.
+At a high level, the ID or IDs of the related type should be stored in this type's dataset on a field that has this directive applied.
 
 **Arguments**
 * **on** {`String!`} - The name of the related field (foreignKey) for the associated type
@@ -104,15 +104,6 @@ const Bar = [
   }
 ]
 ```
-
-## hasMany
-
-**Overview**
-
-This relation provides a one-to-many relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and IS a list/array type. This relation is essentially the same as the `hasOne` relationship except that it returns a list type.
-
-**Arguments**
-* **on** {`String!`} - The name of the related field (foreignKey) for the associated type
 
 ## belongsToMany
 
