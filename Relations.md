@@ -14,13 +14,13 @@ This document provides a specification that can be followed to provide relations
 
 **Overview**
 
-This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and is not a list/array type.
+This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and is NOT a list/array type.
 
 **TLDR**
 At a high level, the id of the related type should be stored in this type's dataset as a non-list value on a field that has this directive applied.
 
 **Arguments**
-* **foreignKey** {`String`} - The name of the id field for the associated type. If omitted, the `@id` directive should be used, otherwise the `id` field. If not `foreignKey` settings, `@id` directive, or `id` field are found on the related model, an `Error` should be thrown stating that one of the three is required for this directive.
+* **on** {`String!`} - The name of the related field (foreignKey) for the associated type
 
 **Resolvers**
 * **Query** - The queries used to handle populating the nested type should return a single object.
@@ -34,7 +34,7 @@ In this example the type `Foo` has the relation defined which means that in the 
 type Foo {
   id: ID! @id
   name: String!
-  bar: Bar @hasOne
+  bar: Bar @hasOne(on: "id")
 }
 type Bar {
   id: ID! @id
@@ -70,7 +70,7 @@ At a high level, the nested types foreignKey is stored in the parent type.
 
 **Arguments**
 * **type** {`String!`} - The parent field's named type for this relation. Since multiple parent types can reference the same nested type, this field is required to determine if the relation is applicable to the current operation
-* **foreignKey** {`String!`} - The key in the parent type to look for the current types value using the field the relation is applied to
+* **on** {`String!`} - The key in the parent type to look for the current types value using the field the relation is applied to
 
 **Example**
 
@@ -84,7 +84,7 @@ type Foo {
 type Bar {
   id: ID! @id @belongsTo(
     type:"Foo",
-    foreignKey: "bar"
+    on: "bar"
   )
   name: String!
 }
@@ -107,8 +107,13 @@ const Bar = [
 
 ## hasMany
 
-This relation
+**Overview**
+
+This relation provides a one-to-many relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type and IS a list/array type. This relation is essentially the same as the `hasOne` relationship except that it returns a list type.
+
+**Arguments**
+* **on** {`String!`} - The name of the related field (foreignKey) for the associated type
 
 ## belongsToMany
 
-This relation
+developing...
