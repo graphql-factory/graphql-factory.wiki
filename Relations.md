@@ -1,4 +1,4 @@
-This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using directives `hasOne`, `belongsTo`, `hasMany`, and `belongsToMany`. The inspiration for the specification comes from [Bookshelf.js](http://bookshelfjs.org/#associations).
+This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using directives `has`, `belongsTo`, and `belongsToMany`. The inspiration for the specification comes from [Bookshelf.js](http://bookshelfjs.org/#associations) but reduces the amount of relations by taking advantage of information about the related types.
 
 ## Quick Reference
 * one-to-one
