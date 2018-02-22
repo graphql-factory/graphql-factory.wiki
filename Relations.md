@@ -2,13 +2,13 @@ This document provides a specification that can be followed to provide relations
 
 ## Quick Reference
 * one-to-one
-  * [belongsTo](#belongsTo)
-  * [hasOne](#hasOne)
+  * [belongsTo](#belongsyo)
+  * [hasOne](#hasone)
 * one-to-many
-  * [belongsTo](#belongsTo)
-  * [hasMany](#hasMany)
+  * [belongsTo](#belongsto)
+  * [hasMany](#hasmany)
 * many-to-many
-  * [belongsToMany](#belongsToMany)
+  * [belongsToMany](#belongstomany)
 
 ## hasOne
 
