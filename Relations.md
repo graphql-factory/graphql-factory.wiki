@@ -19,8 +19,26 @@ This relation defines a one-to-one relationship/association. The directive shoul
 At a high level, the id of the related type should be stored in this type's dataset as a non-list value on a field that has this directive applied.
 
 **Arguments**
-* `type` {String!} - The name of the related type
-* `foreignKey` {String} - The name of the id field for the associated type. If omitted, the `@id` directive should be used, otherwise the `id` field. If not `foreignKey` settings, `@id` directive, or `id` field are found on the related model, an `Error` should be thrown stating that one of the three is required for this directive.
+* **foreignKey** {`String`} - The name of the id field for the associated type. If omitted, the `@id` directive should be used, otherwise the `id` field. If not `foreignKey` settings, `@id` directive, or `id` field are found on the related model, an `Error` should be thrown stating that one of the three is required for this directive.
+
+**Resolvers**
+* **Query** - The queries used to handle populating the nested type should return a single object.
+* **Mutation** - Creating nested objects should include a complete type. Updating a nested object should include the ID
+
+**Example**
+In this example the type `Foo` has the relation defined which means that in the dataset the bar field will contain an `ID` for one `Bar` object
+
+```js
+type Foo {
+  id: ID! @id
+  name: String!
+  bar: Bar @hasOne
+}
+type Bar {
+  id: ID! @id
+  name: String
+}
+```
 
 ## belongsTo
 
