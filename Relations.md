@@ -1,4 +1,4 @@
-This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using the relation directive. The specification outlines how to accomplish `one-to-one`, `one-to-many`, and `many-to-many` relationships.
+This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using the `@relation` directive. The specification outlines how to accomplish `one-to-one`, `one-to-many`, and `many-to-many` relationships.
 
 ---
 
@@ -46,10 +46,7 @@ const Foo = [
   }
 ]
 const Bar = [
-  {
-    id: 'bar1',
-    name: 'Bar'
-  }
+  { id: 'bar1', name: 'Bar' }
 ]
 ```
 
@@ -69,9 +66,9 @@ type Foo {
   bars: [Bar]
 }
 type Bar {
-  id: ID! @id @belongsTo(
+  id: ID! @id @relation(
     type:"Foo",
-    on: "bars"
+    field: "bars"
   )
   name: String!
 }
@@ -85,14 +82,8 @@ const Foo = [
   }
 ]
 const Bar = [
-  {
-    id: 'bar1',
-    name: 'Bar1'
-  },
-  {
-    id: 'bar2',
-    name: 'Bar2'
-  }
+  { id: 'bar1', name: 'Bar1' },
+  { id: 'bar2', name: 'Bar2' }
 ]
 ```
 
@@ -102,5 +93,49 @@ const Bar = [
 
 A many-to-many relation is used when the parent field is a list type and more than one `@relation` directive has been applied to the nested type
 
+**Example**
 
+```js
+# GraphQL Definition
+type Foo {
+  id: ID! @id
+  name: String!
+  bars: [Bar]
+}
+type Baz {
+  id: ID! @id
+  name: String!
+  bars: [Bar]
+}
+type Bar {
+  id: ID! @id @relation(
+    type:"Foo",
+    field: "bars"
+  ) @relation (
+    type:"Baz",
+    field: "bars"
+  )
+  name: String!
+}
+
+// Example Dataset
+const Foo = [
+  {
+    id: 'foo1',
+    name: 'Foo',
+    bars: [ 'bar1', 'bar2' ]
+  }
+]
+const Baz = [
+  {
+    id: 'baz1',
+    name: 'Baz1',
+    bars: [ 'bar2' ]
+  }
+]
+const Bar = [
+  { id: 'bar1', name: 'Bar1' },
+  { id: 'bar2', name: 'Bar2' }
+]
+```
 
