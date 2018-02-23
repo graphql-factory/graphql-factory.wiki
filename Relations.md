@@ -1,76 +1,24 @@
-This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using directives `has`, `belongsTo`, and `belongsToMany`. The inspiration for the specification comes from [Bookshelf.js](http://bookshelfjs.org/#associations) but reduces the amount of relations by taking advantage of information about the related types.
+This document provides a specification that can be followed to provide relations/associations in GraphQL Factory built models using the relation directive. The specification outlines how to accomplish `one-to-one`, `one-to-many`, and `many-to-many` relationships.
 
-## Quick Reference
-* one-to-one
-  * [belongsTo](#belongsto)
-  * [has](#has)
-* one-to-many
-  * [belongsTo](#belongsto)
-  * [has](#has)
-* many-to-many
-  * [belongsToMany](#belongstomany)
+---
 
-## has
+## @relation
 
-**Overview**
+This directive will always be placed on a field in a type that is nested. This is because the graphql execution resolves nested fields top to bottom so a nested field has complete information about its parent where a parent does not have all the information about its children.
 
-This relation defines a one-to-one relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should map to a key in the dataset who's value is the id/foreignKey of the associated type. If the field type is a list a `hasMany` relationship should be used, otherwise a `hasOne` relationship should be used. The only difference between `hasOne` and `hasMany` is that many returns a list of related objects and the dataset field also holds a list/array or foreign keys where `hasOne` contains a single value.
-
-**TLDR**
-At a high level, the ID or IDs of the related type should be stored in this type's dataset on a field that has this directive applied.
+The directive should be placed on a field that is backed by a dataset that contains the foreignKey for the relationship. The foreignKey is a field in the parent that references the nested type. This is not limited to the nested type's id field.
 
 **Arguments**
-* **on** {`String!`} - The name of the related field (foreignKey) for the associated type
 
-**Resolvers**
-* **Query** - The queries used to handle populating the nested type should return a single object.
-* **Mutation** - Creating nested objects should include a complete type. Updating a nested object should include the ID
+* **type** {`String!`} - The parent type containing for the relation
+* **field** {`String!`} - The field in the parent that will be populated
+* **key** {`String`} - Optional, if the key in the dataset does not match the field name the `key` argument can be used to specify where to extract the foreignKey value(s)
 
-**Example**
-In this example the type `Foo` has the relation defined which means that in the dataset the bar field will contain an `ID` for one `Bar` object
+---
 
-```js
-# GraphQL Definition
-type Foo {
-  id: ID! @id
-  name: String!
-  bar: Bar @hasOne(on: "id")
-}
-type Bar {
-  id: ID! @id
-  name: String
-}
+## one-to-one
 
-// Example Dataset
-const Foo = [
-  {
-    id: 'foo1',
-    name: 'Foo',
-    bar: 'bar1'
-  }
-]
-const Bar = [
-  {
-    id: 'bar1',
-    name: 'Bar'
-  }
-]
-```
-
-## belongsTo
-
-**Overview**
-
-This relation provides a one-to-one and/or one-to-many relationship/association. The directive should be applied on a field in a type that is backed by a dataset. The field this directive is applied to should reference a value in the source argument, meaning that its foreignKey/id is stored in another type's dataset.
-
-To distinguish between wether to return a single or multiple results, this directive should determine if the parent field type is a list or named type. The `getNullableType` utility should be used to strip `GraphQLNonNull` from the type before examining the parent field type.
-
-**TLDR**
-At a high level, the nested types foreignKey is stored in the parent type.
-
-**Arguments**
-* **type** {`String!`} - The parent field's named type for this relation. Since multiple parent types can reference the same nested type, this field is required to determine if the relation is applicable to the current operation
-* **on** {`String!`} - The key in the parent type to look for the current types value using the field the relation is applied to
+A one-to-one relation is used when the parent field is a non-list type and only one `@relation` directive has been applied to the nested type
 
 **Example**
 
@@ -82,9 +30,9 @@ type Foo {
   bar: Bar
 }
 type Bar {
-  id: ID! @id @belongsTo(
+  id: ID! @id @relation(
     type:"Foo",
-    on: "bar"
+    field: "bar"
   )
   name: String!
 }
@@ -105,31 +53,54 @@ const Bar = [
 ]
 ```
 
-## belongsToMany
+---
 
-... developing
+## one-to-many
 
-**Overview**
-
-This relation provides a many-to-many relationship/association. It should create a new type that contains related values. This relation is required on multiple fields in different models in order generate a new type.
-
-**Arguments**
-* **type** {`String!`} - The type that is related
-* **on** {`String!`} - The field on the related type the data in this field maps to
-* **name** {`String`} - The join/connection name to use. Should be the same for other type/fields.
+A one-to-many relation is used when the parent field is a list type and only one `@relation` directive has been applied to the nested type
 
 **Example**
 
 ```js
 # GraphQL Definition
-type User {
+type Foo {
   id: ID! @id
   name: String!
-  starred: Link @belongsToMany(type: "Link", on: "id")
+  bars: [Bar]
 }
-type Link {
-  id: ID! @id
-  url: String!
-  users: User @belongsToMany(type: "User", on: "id")
+type Bar {
+  id: ID! @id @belongsTo(
+    type:"Foo",
+    on: "bars"
+  )
+  name: String!
 }
+
+// Example Dataset
+const Foo = [
+  {
+    id: 'foo1',
+    name: 'Foo',
+    bars: [ 'bar1', 'bar2' ]
+  }
+]
+const Bar = [
+  {
+    id: 'bar1',
+    name: 'Bar1'
+  },
+  {
+    id: 'bar2',
+    name: 'Bar2'
+  }
+]
 ```
+
+---
+
+## many-to-many
+
+A many-to-many relation is used when the parent field is a list type and more than one `@relation` directive has been applied to the nested type
+
+
+
